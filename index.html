@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treinador Interativo de Lógica Matemática — Unidade I</title>
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dce3ee;
+      --border-soft: #e9eef6;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --error: #b91c1c;
+      --error-bg: #fef2f2;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #2c384e;
+      --border-soft: #232e42;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-fg: #0b1120;
+      --success: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --error: #f87171;
+      --error-bg: rgba(239, 68, 68, 0.12);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-primary {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 8px 0 4px;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin: 0 0 4px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+
+    .score-val {
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-pct {
+      color: var(--primary);
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 30px;
+      background: var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-sm {
+      font-size: 12px;
+      padding: 6px 11px;
+    }
+
+    .tab-btn {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select,
+    input[type="text"] {
+      font-family: inherit;
+      font-size: 13px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    input[type="text"] {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+
+    .q-text {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+
+    .hint-box {
+      font-size: 13px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      margin: 10px 0 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      font-weight: 600;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .opt-btn.dimmed {
+      opacity: 0.6;
+    }
+
+    .opt-letter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .feedback-box.ok {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .feedback-box.err {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .pill-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .ins-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .ins-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .error-banner {
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .meta-pill {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      border-right: 1px solid var(--border-soft);
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .val-v { color: var(--success); font-weight: 700; }
+    .val-f { color: var(--error); font-weight: 700; }
+
+    .guess-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .guess-btn.picked {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .guess-btn.ok {
+      border-color: var(--success);
+      color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .guess-btn.err {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .flashcard {
+      cursor: pointer;
+      user-select: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 20px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .flashcard:hover {
+      border-color: var(--primary);
+    }
+
+    .fc-front {
+      font-size: 18px;
+      font-weight: 700;
+      max-width: 640px;
+    }
+
+    .fc-back {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      width: 100%;
+      max-width: 580px;
+    }
+
+    .fc-answer {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 6px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 6px;
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho -->
+    <header class="card header">
+      <div>
+        <div class="badges">
+          <span class="badge-primary">Sprint de Prova • Unidade I</span>
+          <span class="muted">Baseado na apostila UNIP (pp. 13–68) • 100% Local &amp; Offline</span>
+        </div>
+        <h1>Treinador Interativo de Lógica Matemática</h1>
+        <p class="subtitle">Pratique simulados com dicas, monte tabelas-verdade no modo desafio e revise equivalências.</p>
+      </div>
+      <div class="header-right">
+        <div class="score-box">
+          <div>
+            <div class="muted">Acertos no Simulado</div>
+            <div id="global-score" class="score-val">0 / 0</div>
+          </div>
+          <div class="divider-v"></div>
+          <div>
+            <div class="muted">Aproveitamento</div>
+            <div id="global-pct" class="score-val score-pct">—</div>
+          </div>
+        </div>
+        <button id="btn-theme" class="btn btn-sm" title="Alternar tema claro/escuro">Tema: Claro</button>
+      </div>
+    </header>
+
+    <!-- Abas -->
+    <nav class="tabs" role="tablist">
+      <button data-tab="quiz" class="tab-btn active">1. Simulado de Prova</button>
+      <button data-tab="truth" class="tab-btn">2. Laboratório de Tabela-Verdade</button>
+      <button data-tab="cards" class="tab-btn">3. Flashcards de Equivalências</button>
+    </nav>
+
+    <!-- ABA 1: SIMULADO -->
+    <section id="tab-quiz" class="space">
+      <div class="card toolbar" style="margin-bottom: 14px;">
+        <div class="row-wrap">
+          <span class="muted" style="font-weight: 600;">Filtrar tema:</span>
+          <select id="topic-filter">
+            <option value="all">Todos os temas (15 questões)</option>
+            <option value="base">Proposições, Princípios e Conectivos</option>
+            <option value="tabela">Tabela-Verdade e Classificação</option>
+            <option value="equiv">Equivalências, Negações e De Morgan</option>
+            <option value="deducao">Regras de Dedução (Inferência)</option>
+          </select>
+        </div>
+        <div class="row-wrap">
+          <button id="btn-shuffle" class="btn btn-sm">Embaralhar</button>
+          <button id="btn-reset-quiz" class="btn btn-sm">Reiniciar placar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-header">
+          <span id="q-badge" class="q-badge"></span>
+          <span id="q-counter" class="muted" style="font-family: monospace;"></span>
+        </div>
+
+        <p id="q-text" class="q-text"></p>
+
+        <div>
+          <button id="btn-hint" class="btn btn-sm">Ver dica antes de responder</button>
+        </div>
+        <div id="q-hint" class="hint-box hidden"></div>
+
+        <div id="q-options" class="options-list"></div>
+
+        <div id="q-feedback" class="feedback-box hidden"></div>
+
+        <div class="q-footer">
+          <button id="btn-prev" class="btn">← Anterior</button>
+          <button id="btn-next" class="btn btn-primary">Próxima questão →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: TABELA-VERDADE -->
+    <section id="tab-truth" class="hidden">
+      <div class="card">
+        <div class="toolbar" style="margin-bottom: 14px;">
+          <div>
+            <h2>Montador &amp; Verificador de Tabela-Verdade</h2>
+            <p class="subtitle">Use variáveis <code>p</code>, <code>q</code>, <code>r</code> e teste fórmulas da apostila ou crie as suas.</p>
+          </div>
+          <label class="btn btn-sm row-wrap" style="cursor: pointer;">
+            <input id="challenge-mode" type="checkbox" />
+            Modo Desafio (preencher última coluna)
+          </label>
+        </div>
+
+        <div class="row-wrap" style="margin-bottom: 10px;">
+          <input id="formula-input" type="text" value="~(p ∧ ~q)" placeholder="Ex: ~(p ∧ ~q) ou (p → q) ↔ (~p ∨ q)" />
+          <button id="btn-build-table" class="btn btn-primary">Gerar Tabela</button>
+        </div>
+
+        <div class="row-wrap" style="margin-bottom: 10px;">
+          <span class="muted">Inserir:</span>
+          <button data-ins="p" class="ins-btn">p</button>
+          <button data-ins="q" class="ins-btn">q</button>
+          <button data-ins="r" class="ins-btn">r</button>
+          <button data-ins="~" class="ins-btn">~ (não)</button>
+          <button data-ins=" ∧ " class="ins-btn">∧ (e)</button>
+          <button data-ins=" ∨ " class="ins-btn">∨ (ou)</button>
+          <button data-ins=" ⊻ " class="ins-btn">⊻ (ou excl.)</button>
+          <button data-ins=" → " class="ins-btn">→ (se..então)</button>
+          <button data-ins=" ↔ " class="ins-btn">↔ (se e só se)</button>
+          <button data-ins="(" class="ins-btn">(</button>
+          <button data-ins=")" class="ins-btn">)</button>
+          <button id="btn-clear-formula" class="btn btn-sm">Limpar</button>
+        </div>
+
+        <div class="row-wrap">
+          <span class="muted">Exemplos da apostila:</span>
+          <button data-preset="~(p ∧ ~q)" class="pill-btn">~(p ∧ ~q)</button>
+          <button data-preset="p → ~p" class="pill-btn">p → ~p</button>
+          <button data-preset="(p → q) ↔ (~q → ~p)" class="pill-btn">Contrapositiva</button>
+          <button data-preset="~(p ∧ q) ↔ (~p ∨ ~q)" class="pill-btn">De Morgan (∧)</button>
+          <button data-preset="~(p → q) ↔ (p ∧ ~q)" class="pill-btn">Negação de →</button>
+          <button data-preset="((p → q) ∧ p) → q" class="pill-btn">Modus Ponens</button>
+          <button data-preset="p ∨ ~r → q ∧ ~r" class="pill-btn">3 variáveis (p.34)</button>
+        </div>
+
+        <div id="truth-error" class="error-banner hidden"></div>
+        <div id="truth-meta" class="meta-pills"></div>
+        <div id="truth-table-wrap" class="table-wrap"></div>
+
+        <div id="challenge-controls" class="toolbar hidden" style="margin-top: 12px;">
+          <p id="challenge-status" class="muted" style="margin: 0;">Clique em '?' para alternar entre V e F e depois confira.</p>
+          <div class="row-wrap">
+            <button id="btn-reveal-table" class="btn btn-sm">Revelar tudo</button>
+            <button id="btn-check-table" class="btn btn-primary btn-sm">Conferir minha tabela</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: FLASHCARDS -->
+    <section id="tab-cards" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2>Flashcards de Memória Rápida (Equivalências e Regras)</h2>
+            <p class="subtitle">Tente lembrar a resposta antes de clicar no cartão para revelar.</p>
+          </div>
+          <span id="card-progress" class="muted" style="font-family: monospace;"></span>
+        </div>
+
+        <div id="flashcard" class="flashcard">
+          <span id="fc-tag" class="q-badge"></span>
+          <div id="fc-front" class="fc-front"></div>
+          <div id="fc-back" class="fc-back hidden">
+            <div id="fc-answer" class="fc-answer"></div>
+            <div id="fc-note" class="muted" style="font-size: 13px;"></div>
+          </div>
+          <div id="fc-tap-hint" class="muted">Clique para revelar a resposta</div>
+        </div>
+
+        <div class="q-footer">
+          <button id="fc-prev" class="btn">← Anterior</button>
+          <button id="fc-next" class="btn btn-primary">Próximo cartão →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé LGPD -->
+    <footer class="footer">
+      Execução 100% local e sem coleta de dados pessoais (LGPD — Lei nº 13.709/2018) •
+      <a href="INSTRUCOES.md">Instruções de Uso</a> •
+      <a href="PRIVACIDADE_E_TERMOS.md">Privacidade e Termos</a>
+    </footer>
+  </div>
+
+  <script>
+    // ========================
+    // TEMA CLARO / ESCURO (em memória, sem storage)
+    // ========================
+    const btnTheme = document.getElementById("btn-theme");
+    btnTheme.onclick = () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      btnTheme.textContent = isDark ? "Tema: Claro" : "Tema: Escuro";
+    };
+
+    // ========================
+    // 1. SIMULADO DE PROVA
+    // ========================
+    const QUESTIONS = [
+      {
+        topic: "base",
+        topicLabel: "Proposições",
+        text: "Na lógica clássica, qual das frases abaixo é uma proposição?",
+        hint: "Proposição é uma frase declarativa fechada que pode ser classificada como Verdadeira (V) ou Falsa (F), sem ambiguidade nem paradoxo.",
+        options: [
+          "Que horas começa a prova?",
+          "Resolva todos os exercícios agora!",
+          "Esta frase é falsa.",
+          "O número 17 é igual a 29."
+        ],
+        answer: 3,
+        explain: "Perguntas e ordens não são proposições, e 'Esta frase é falsa' é um paradoxo (p. 21). Já 'O número 17 é igual a 29' é declarativa e tem valor lógico definido: Falso (F)."
+      },
+      {
+        topic: "base",
+        topicLabel: "Princípios Fundamentais",
+        text: "O princípio que afirma que uma proposição NÃO pode ser verdadeira e falsa ao mesmo tempo é o:",
+        hint: "Lembre dos 3 axiomas da p. 15: Identidade, Não contradição e Terceiro excluído.",
+        options: [
+          "Princípio da identidade",
+          "Princípio da não contradição",
+          "Princípio do terceiro excluído",
+          "Princípio da dualidade"
+        ],
+        answer: 1,
+        explain: "Não contradição = não pode ser V e F simultaneamente. Terceiro excluído = só pode ser V ou F (lógica bivalente)."
+      },
+      {
+        topic: "base",
+        topicLabel: "Condicional (→)",
+        text: "Na proposição condicional p → q ('Se estudar, então passa'), qual afirmação está CORRETA?",
+        hint: "Na condicional p → q, quem vem antes da seta é condição suficiente; quem vem depois é condição necessária.",
+        options: [
+          "p é condição necessária e q é condição suficiente.",
+          "p é condição suficiente para q, e q é condição necessária para p.",
+          "Se p for falsa e q for falsa, a condicional p → q é falsa.",
+          "p → q é falsa quando p é falsa e q é verdadeira."
+        ],
+        answer: 1,
+        explain: "p → q só é Falsa quando V → F (antecedente V e consequente F). Além disso, p (antecedente) é condição suficiente e q (consequente) é condição necessária (p. 27)."
+      },
+      {
+        topic: "base",
+        topicLabel: "Disjunção Exclusiva (⊻)",
+        text: "Considere a disjunção exclusiva p ⊻ q ('Maria é alagoana ou gaúcha', não ambas). Ela será VERDADEIRA quando:",
+        hint: "Pense na palavra 'exclusiva': os dois valores precisam ser opostos.",
+        options: [
+          "p e q forem ambas verdadeiras.",
+          "p e q forem ambas falsas.",
+          "p e q tiverem valores lógicos distintos (uma V e outra F).",
+          "p e q tiverem valores lógicos iguais."
+        ],
+        answer: 2,
+        explain: "Na disjunção exclusiva (p ⊻ q), VV e FF resultam em Falso. Ela só é Verdadeira quando um lado é V e o outro é F (p. 26)."
+      },
+      {
+        topic: "tabela",
+        topicLabel: "Construção de Tabela-Verdade",
+        text: "Quantas linhas terá a tabela-verdade da proposição composta R(p, q, r) = ~(q ∨ (p ↔ ~r))?",
+        hint: "Conte quantas proposições simples distintas aparecem e aplique a fórmula 2ⁿ.",
+        options: [
+          "4 linhas",
+          "6 linhas",
+          "8 linhas",
+          "16 linhas"
+        ],
+        answer: 2,
+        explain: "Como há 3 proposições simples (p, q, r), o número de linhas é 2³ = 8 linhas (p. 31)."
+      },
+      {
+        topic: "tabela",
+        topicLabel: "Precedência de Conectivos",
+        text: "Sem parênteses, na expressão ~p ∨ q → r ∧ s, qual é o conectivo principal (último a ser resolvido)?",
+        hint: "Ordem da apostila (p. 38): primeiro ~, depois ∧, depois ∨, depois → e por último ↔.",
+        options: [
+          "~ (negação)",
+          "∧ (conjunção)",
+          "∨ (disjunção)",
+          "→ (condicional)"
+        ],
+        answer: 3,
+        explain: "Primeiro resolvemos ~p, depois r ∧ s, depois (~p) ∨ q, e por último a condicional →, que é o conectivo principal da fórmula."
+      },
+      {
+        topic: "tabela",
+        topicLabel: "Cálculo Proposicional",
+        text: "Sabendo que V(p) = V, V(q) = F e V(r) = F, qual é o valor lógico de (p → q) ∨ (r ↔ q)?",
+        hint: "Calcule cada parêntese separado: quanto dá V → F? E quanto dá F ↔ F?",
+        options: [
+          "Verdadeiro (V), pois r ↔ q é Verdadeiro e basta um lado V no 'ou'.",
+          "Falso (F), pois p → q é Falso.",
+          "Falso (F), pois q e r são ambos Falsos.",
+          "Indeterminado."
+        ],
+        answer: 0,
+        explain: "(p → q) = (V → F) = F. Já (r ↔ q) = (F ↔ F) = V (valores iguais na bicondicional dão V). Como temos F ∨ V, o resultado final é V."
+      },
+      {
+        topic: "tabela",
+        topicLabel: "Tautologia, Contradição e Contingência",
+        text: "Como é classificada uma proposição composta cuja última coluna da tabela-verdade apresenta SOMENTE valores F (falso)?",
+        hint: "Lembre dos 3 nomes: Tautologia (só V), Contradição (só F), Contingência (V e F).",
+        options: [
+          "Tautologia",
+          "Contradição",
+          "Contingência",
+          "Implicação lógica"
+        ],
+        answer: 1,
+        explain: "Quando a última coluna só tem F, a proposição é uma Contradição (ou proposição contraválida / logicamente falsa — p. 42)."
+      },
+      {
+        topic: "tabela",
+        topicLabel: "Tautologia",
+        text: "Qual das proposições abaixo é uma TAUTOLOGIA (sempre verdadeira)?",
+        hint: "Qual frase garante que algo é verdadeiro ou sua negação é verdadeira (Terceiro Excluído)?",
+        options: [
+          "p ∧ ~p",
+          "p ↔ ~p",
+          "p ∨ ~p",
+          "p → ~p"
+        ],
+        answer: 2,
+        explain: "p ∨ ~p sempre dá V (se p=V, V∨F=V; se p=F, F∨V=V). Já p ∧ ~p e p ↔ ~p são contradições, e p → ~p é contingência."
+      },
+      {
+        topic: "equiv",
+        topicLabel: "Contrapositiva (Questão 1 — p. 66)",
+        text: "(Estilo ICMS) 'Se Rodrigo mentiu, então ele é culpado.' Logo, é logicamente equivalente afirmar:",
+        hint: "Para achar a contrapositiva de p → q, inverta a ordem e negue as duas partes (~q → ~p).",
+        options: [
+          "Se Rodrigo não mentiu, então ele não é culpado.",
+          "Se Rodrigo é culpado, então ele mentiu.",
+          "Se Rodrigo não é culpado, então ele não mentiu.",
+          "Rodrigo mentiu e é culpado."
+        ],
+        answer: 2,
+        explain: "A contrapositiva (~q → ~p) é sempre equivalente à condicional original (p → q). Atenção: negar na mesma ordem (~p → ~q) ou só inverter (q → p) NÃO equivale!"
+      },
+      {
+        topic: "equiv",
+        topicLabel: "Leis de De Morgan (Questão 2 — p. 68)",
+        text: "(SAE-PE) Leonardo disse a Fernanda: 'Eu jogo futebol ou você não joga golfe.' Fernanda retrucou: 'Isso não é verdade.' Sabendo que Fernanda falou a verdade, é correto afirmar que:",
+        hint: "Leonardo disse (p ∨ ~q). Negar um OU usando De Morgan: negue as duas partes e troque 'ou' por 'e'.",
+        options: [
+          "Leonardo joga futebol e Fernanda joga golfe.",
+          "Leonardo joga futebol e Fernanda não joga golfe.",
+          "Leonardo não joga futebol e Fernanda joga golfe.",
+          "Leonardo não joga futebol e Fernanda não joga golfe."
+        ],
+        answer: 2,
+        explain: "~(p ∨ ~q) ⇔ ~p ∧ ~~q ⇔ ~p ∧ q. Negando 'Eu jogo futebol' vira 'Leonardo não joga futebol'; trocando 'ou' por 'e'; negando 'você não joga golfe' vira 'Fernanda joga golfe'."
+      },
+      {
+        topic: "equiv",
+        topicLabel: "Negação da Condicional",
+        text: "Qual é a negação lógica correta de: 'Se hoje chover, então eu levo guarda-chuva'?",
+        hint: "Regra ~(p → q): NÃO usa 'se... então' na resposta! Mantém a primeira E nega a segunda (p ∧ ~q).",
+        options: [
+          "Se hoje não chover, então não levo guarda-chuva.",
+          "Hoje chove e eu não levo guarda-chuva.",
+          "Hoje não chove ou eu levo guarda-chuva.",
+          "Se eu não levar guarda-chuva, hoje não chove."
+        ],
+        answer: 1,
+        explain: "~(p → q) ⇔ p ∧ ~q (p. 60). A condicional só falha quando a 1ª parte acontece (chove) E a 2ª não acontece (não levo guarda-chuva)."
+      },
+      {
+        topic: "equiv",
+        topicLabel: "Equivalência da Condicional",
+        text: "A proposição condicional p → q ('Se você treinar, então melhora') pode ser reescrita de forma equivalente sem usar 'se... então' como:",
+        hint: "Lembre da equivalência fundamental usada no método dedutivo (p. 51): ~p ∨ q.",
+        options: [
+          "p ∧ ~q",
+          "~p ∧ q",
+          "~p ∨ q",
+          "p ∨ ~q"
+        ],
+        answer: 2,
+        explain: "p → q ⇔ ~p ∨ q ('Você não treina ou melhora'). As duas têm exatamente a mesma tabela-verdade: V, F, V, V."
+      },
+      {
+        topic: "equiv",
+        topicLabel: "Leis de De Morgan (Conjunção)",
+        text: "Qual é a negação lógica da frase: 'Ana programa em Python e Bruno programa em Java'?",
+        hint: "Negar 'A e B' pelas Leis de De Morgan: negue A, troque 'e' por 'ou', e negue B.",
+        options: [
+          "Ana não programa em Python e Bruno não programa em Java.",
+          "Ana não programa em Python ou Bruno não programa em Java.",
+          "Se Ana não programa em Python, então Bruno programa em Java.",
+          "Ana programa em Python ou Bruno não programa em Java."
+        ],
+        answer: 1,
+        explain: "~(p ∧ q) ⇔ ~p ∨ ~q (p. 60). Para uma frase com 'e' ser falsa, basta que pelo menos uma das partes seja falsa ('ou')."
+      },
+      {
+        topic: "deducao",
+        topicLabel: "Regras de Inferência (Modus Tollens)",
+        text: "Considere verdadeiras as duas premissas: (1) 'Se o servidor caiu, o site sai do ar' e (2) 'O site NÃO saiu do ar'. O que se conclui?",
+        hint: "Temos p → q e ~q. Negando o consequente (o resultado), o que acontece com o antecedente?",
+        options: [
+          "O servidor caiu.",
+          "O servidor não caiu.",
+          "O site vai cair depois.",
+          "Não é possível concluir nada."
+        ],
+        answer: 1,
+        explain: "Regra do Modus Tollens (p. 63): (p → q) ∧ ~q ⇒ ~p. Se o servidor tivesse caído, o site teria saído do ar; como não saiu, o servidor não caiu."
+      }
+    ];
+
+    let filteredQuestions = [...QUESTIONS];
+    let currentIdx = 0;
+    const userAnswers = new Map();
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+
+    function updateGlobalScore() {
+      document.getElementById("global-score").textContent = `${totalCorrect} / ${totalAnswered}`;
+      document.getElementById("global-pct").textContent = totalAnswered === 0 ? "—" : `${Math.round((totalCorrect / totalAnswered) * 100)}%`;
+    }
+
+    function renderQuestion() {
+      const q = filteredQuestions[currentIdx];
+      document.getElementById("q-badge").textContent = q.topicLabel;
+      document.getElementById("q-counter").textContent = `Questão ${currentIdx + 1} de ${filteredQuestions.length}`;
+      document.getElementById("q-text").textContent = q.text;
+
+      const hintBox = document.getElementById("q-hint");
+      hintBox.textContent = q.hint;
+      hintBox.classList.add("hidden");
+
+      const optsEl = document.getElementById("q-options");
+      optsEl.innerHTML = "";
+      const chosen = userAnswers.get(q);
+
+      const letters = ["A", "B", "C", "D"];
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        if (chosen !== undefined) {
+          btn.disabled = true;
+          if (i === q.answer) btn.classList.add("correct");
+          else if (i === chosen) btn.classList.add("wrong");
+          else btn.classList.add("dimmed");
+        }
+        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+        btn.onclick = () => selectOption(i);
+        optsEl.appendChild(btn);
+      });
+
+      const fb = document.getElementById("q-feedback");
+      if (chosen !== undefined) {
+        const ok = chosen === q.answer;
+        fb.className = `feedback-box ${ok ? "ok" : "err"}`;
+        fb.innerHTML = `<div class="feedback-title" style="color: ${ok ? "var(--success)" : "var(--error)"}">${ok ? "✓ Resposta correta!" : `✕ Quase lá — a correta é a ${letters[q.answer]}.`}</div><div>${q.explain}</div>`;
+      } else {
+        fb.className = "feedback-box hidden";
+      }
+
+      document.getElementById("btn-prev").disabled = currentIdx === 0;
+      document.getElementById("btn-next").textContent = currentIdx === filteredQuestions.length - 1 ? "Voltar ao início ↺" : "Próxima questão →";
+    }
+
+    function selectOption(optIdx) {
+      const q = filteredQuestions[currentIdx];
+      if (userAnswers.has(q)) return;
+      userAnswers.set(q, optIdx);
+      totalAnswered++;
+      if (optIdx === q.answer) totalCorrect++;
+      updateGlobalScore();
+      renderQuestion();
+    }
+
+    document.getElementById("btn-hint").onclick = () => {
+      document.getElementById("q-hint").classList.toggle("hidden");
+    };
+    document.getElementById("btn-prev").onclick = () => {
+      if (currentIdx > 0) { currentIdx--; renderQuestion(); }
+    };
+    document.getElementById("btn-next").onclick = () => {
+      currentIdx = (currentIdx + 1) % filteredQuestions.length;
+      renderQuestion();
+    };
+    document.getElementById("topic-filter").onchange = (e) => {
+      const val = e.target.value;
+      filteredQuestions = val === "all" ? [...QUESTIONS] : QUESTIONS.filter(q => q.topic === val);
+      currentIdx = 0;
+      renderQuestion();
+    };
+    document.getElementById("btn-shuffle").onclick = () => {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIdx = 0;
+      renderQuestion();
+    };
+    document.getElementById("btn-reset-quiz").onclick = () => {
+      userAnswers.clear();
+      totalAnswered = 0;
+      totalCorrect = 0;
+      currentIdx = 0;
+      updateGlobalScore();
+      renderQuestion();
+    };
+
+    // ========================
+    // 2. PARSER E TABELA-VERDADE
+    // ========================
+    function tokenize(str) {
+      const tokens = [];
+      let i = 0;
+      while (i < str.length) {
+        const ch = str[i];
+        if (/\s/.test(ch)) { i++; continue; }
+        if (ch === "(" || ch === ")") { tokens.push({ type: ch }); i++; continue; }
+        if (ch === "~" || ch === "!") { tokens.push({ type: "NOT" }); i++; continue; }
+        if (ch === "∧" || ch === "&") {
+          if (str[i + 1] === "&") i++;
+          tokens.push({ type: "AND" }); i++; continue;
+        }
+        if (ch === "∨" || ch === "|") {
+          if (str[i + 1] === "|") i++;
+          tokens.push({ type: "OR" }); i++; continue;
+        }
+        if (ch === "⊻" || ch === "⊕") { tokens.push({ type: "XOR" }); i++; continue; }
+        if (ch === "→") { tokens.push({ type: "IMP" }); i++; continue; }
+        if (ch === "↔") { tokens.push({ type: "IFF" }); i++; continue; }
+        if (str.slice(i, i + 3) === "<->") { tokens.push({ type: "IFF" }); i += 3; continue; }
+        if (str.slice(i, i + 2) === "->") { tokens.push({ type: "IMP" }); i += 2; continue; }
+        if (/[pqr]/i.test(ch)) { tokens.push({ type: "VAR", name: ch.toLowerCase() }); i++; continue; }
+        throw new Error(`Símbolo não reconhecido: "${ch}". Use apenas p, q, r e os conectivos ~, ∧, ∨, ⊻, →, ↔.`);
+      }
+      return tokens;
+    }
+
+    function parseFormula(str) {
+      const tokens = tokenize(str);
+      if (tokens.length === 0) throw new Error("Digite uma fórmula para gerar a tabela.");
+      let pos = 0;
+      const peek = () => tokens[pos];
+      const consume = () => tokens[pos++];
+
+      const PREC = { VAR: 6, "~": 5, "∧": 4, "∨": 3, "⊻": 3, "→": 2, "↔": 1 };
+      function wrap(node, parentOp) {
+        if (node.op === "VAR" || node.op === "~") return node.label;
+        if (PREC[node.op] <= PREC[parentOp]) return `(${node.label})`;
+        return node.label;
+      }
+
+      function parseIff() {
+        let left = parseImp();
+        while (peek() && peek().type === "IFF") {
+          consume();
+          const right = parseImp();
+          left = { op: "↔", left, right, label: `${wrap(left, "↔")} ↔ ${wrap(right, "↔")}` };
+        }
+        return left;
+      }
+      function parseImp() {
+        let left = parseOr();
+        while (peek() && peek().type === "IMP") {
+          consume();
+          const right = parseOr();
+          left = { op: "→", left, right, label: `${wrap(left, "→")} → ${wrap(right, "→")}` };
+        }
+        return left;
+      }
+      function parseOr() {
+        let left = parseAnd();
+        while (peek() && (peek().type === "OR" || peek().type === "XOR")) {
+          const t = consume().type === "OR" ? "∨" : "⊻";
+          const right = parseAnd();
+          left = { op: t, left, right, label: `${wrap(left, t)} ${t} ${wrap(right, t)}` };
+        }
+        return left;
+      }
+      function parseAnd() {
+        let left = parseNot();
+        while (peek() && peek().type === "AND") {
+          consume();
+          const right = parseNot();
+          left = { op: "∧", left, right, label: `${wrap(left, "∧")} ∧ ${wrap(right, "∧")}` };
+        }
+        return left;
+      }
+      function parseNot() {
+        if (peek() && peek().type === "NOT") {
+          consume();
+          const child = parseNot();
+          const lbl = child.op === "VAR" || child.op === "~" ? `~${child.label}` : `~(${child.label})`;
+          return { op: "~", child, label: lbl };
+        }
+        return parsePrimary();
+      }
+      function parsePrimary() {
+        const t = peek();
+        if (!t) throw new Error("Fórmula incompleta no final.");
+        if (t.type === "(") {
+          consume();
+          const expr = parseIff();
+          if (!peek() || peek().type !== ")") throw new Error("Falta fechar um parêntese ')'.");
+          consume();
+          return expr;
+        }
+        if (t.type === "VAR") {
+          consume();
+          return { op: "VAR", name: t.name, label: t.name };
+        }
+        throw new Error(`Token inesperado próximo de "${t.type}". Verifique os parênteses.`);
+      }
+
+      const ast = parseIff();
+      if (pos < tokens.length) throw new Error("Sobrou trecho inválido após o fim da expressão.");
+      return ast;
+    }
+
+    function evalAst(node, env) {
+      switch (node.op) {
+        case "VAR": return env[node.name];
+        case "~": return !evalAst(node.child, env);
+        case "∧": return evalAst(node.left, env) && evalAst(node.right, env);
+        case "∨": return evalAst(node.left, env) || evalAst(node.right, env);
+        case "⊻": return evalAst(node.left, env) !== evalAst(node.right, env);
+        case "→": return !evalAst(node.left, env) || evalAst(node.right, env);
+        case "↔": return evalAst(node.left, env) === evalAst(node.right, env);
+      }
+    }
+
+    function collectColumns(node, varsSet, colsMap) {
+      if (node.op === "VAR") { varsSet.add(node.name); return; }
+      if (node.op === "~") collectColumns(node.child, varsSet, colsMap);
+      else {
+        collectColumns(node.left, varsSet, colsMap);
+        collectColumns(node.right, varsSet, colsMap);
+      }
+      if (!colsMap.has(node.label)) colsMap.set(node.label, node);
+    }
+
+    let lastTruthData = null;
+    let userTableGuesses = [];
+
+    function renderTruthTable() {
+      const input = document.getElementById("formula-input").value.trim();
+      const errEl = document.getElementById("truth-error");
+      const metaEl = document.getElementById("truth-meta");
+      const wrapEl = document.getElementById("truth-table-wrap");
+      const challengeOn = document.getElementById("challenge-mode").checked;
+      const chalCtrl = document.getElementById("challenge-controls");
+
+      errEl.classList.add("hidden");
+      try {
+        const ast = parseFormula(input);
+        const varsSet = new Set();
+        const colsMap = new Map();
+        collectColumns(ast, varsSet, colsMap);
+
+        const vars = ["p", "q", "r"].filter(v => varsSet.has(v));
+        const subCols = Array.from(colsMap.values());
+        if (subCols.length === 0) subCols.push(ast);
+
+        const numRows = Math.pow(2, vars.length);
+        const rows = [];
+        const finalResults = [];
+
+        for (let i = 0; i < numRows; i++) {
+          const env = {};
+          vars.forEach((v, idx) => {
+            const bit = (i >> (vars.length - 1 - idx)) & 1;
+            env[v] = bit === 0;
+          });
+          const subVals = subCols.map(c => evalAst(c, env));
+          finalResults.push(subVals[subVals.length - 1]);
+          rows.push({ env, subVals });
+        }
+
+        const allTrue = finalResults.every(Boolean);
+        const allFalse = finalResults.every(v => !v);
+        const classification = allTrue ? "Tautologia (sempre V)" : allFalse ? "Contradição (sempre F)" : "Contingência (mistura V e F)";
+        const clsColor = allTrue ? "var(--success)" : allFalse ? "var(--error)" : "var(--primary)";
+
+        lastTruthData = { vars, subCols, rows, finalResults, classification };
+        userTableGuesses = new Array(numRows).fill(null);
+
+        metaEl.innerHTML = `
+          <span class="meta-pill">Variáveis: <strong>${vars.length}</strong></span>
+          <span class="meta-pill">Linhas (2ⁿ): <strong>${numRows}</strong></span>
+          ${challengeOn
+            ? `<span class="meta-pill" style="border-color: var(--warning); color: var(--warning);">Classificação oculta no Modo Desafio</span>`
+            : `<span class="meta-pill" style="border-color: ${clsColor}; color: ${clsColor}; font-weight: 700;">${classification}</span>`}
+        `;
+
+        let html = `<table><thead><tr>`;
+        vars.forEach(v => { html += `<th>${v}</th>`; });
+        subCols.forEach((c, idx) => {
+          const isLast = idx === subCols.length - 1;
+          html += `<th style="color: ${isLast ? "var(--primary)" : "var(--text-muted)"}">${c.label}</th>`;
+        });
+        html += `</tr></thead><tbody>`;
+
+        rows.forEach((r, rIdx) => {
+          html += `<tr>`;
+          vars.forEach(v => {
+            const val = r.env[v];
+            html += `<td style="color: ${val ? "var(--text)" : "var(--text-muted)"}">${val ? "V" : "F"}</td>`;
+          });
+          r.subVals.forEach((val, cIdx) => {
+            const isLast = cIdx === r.subVals.length - 1;
+            if (isLast && challengeOn) {
+              html += `<td data-cell="${rIdx}"><button data-row="${rIdx}" class="guess-btn">?</button></td>`;
+            } else {
+              const cls = isLast ? (val ? "val-v" : "val-f") : "";
+              html += `<td class="${cls}">${val ? "V" : "F"}</td>`;
+            }
+          });
+          html += `</tr>`;
+        });
+        html += `</tbody></table>`;
+        wrapEl.innerHTML = html;
+
+        if (challengeOn) {
+          chalCtrl.classList.remove("hidden");
+          document.getElementById("challenge-status").textContent = "Clique em '?' para alternar entre V e F e depois confira.";
+          wrapEl.querySelectorAll(".guess-btn").forEach(btn => {
+            btn.onclick = () => {
+              const rIdx = Number(btn.dataset.row);
+              const next = userTableGuesses[rIdx] === null ? true : userTableGuesses[rIdx] === true ? false : null;
+              userTableGuesses[rIdx] = next;
+              btn.textContent = next === null ? "?" : next ? "V" : "F";
+              btn.className = next === null ? "guess-btn" : "guess-btn picked";
+            };
+          });
+        } else {
+          chalCtrl.classList.add("hidden");
+        }
+      } catch (e) {
+        errEl.textContent = e.message;
+        errEl.classList.remove("hidden");
+        metaEl.innerHTML = "";
+        wrapEl.innerHTML = "";
+        chalCtrl.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("btn-build-table").onclick = renderTruthTable;
+    document.getElementById("challenge-mode").onchange = renderTruthTable;
+    document.getElementById("formula-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") renderTruthTable();
+    });
+    document.querySelectorAll(".ins-btn").forEach(b => {
+      b.onclick = () => {
+        const inp = document.getElementById("formula-input");
+        inp.value += b.dataset.ins;
+        inp.focus();
+      };
+    });
+    document.getElementById("btn-clear-formula").onclick = () => {
+      const inp = document.getElementById("formula-input");
+      inp.value = "";
+      inp.focus();
+    };
+    document.querySelectorAll(".pill-btn").forEach(b => {
+      b.onclick = () => {
+        document.getElementById("formula-input").value = b.dataset.preset;
+        renderTruthTable();
+      };
+    });
+
+    document.getElementById("btn-check-table").onclick = () => {
+      if (!lastTruthData) return;
+      let correctCount = 0;
+      let missing = 0;
+      lastTruthData.finalResults.forEach((expected, idx) => {
+        const guess = userTableGuesses[idx];
+        const cell = document.querySelector(`[data-cell="${idx}"]`);
+        const btn = cell.querySelector(".guess-btn");
+        if (guess === null) { missing++; return; }
+        if (guess === expected) {
+          correctCount++;
+          btn.className = "guess-btn ok";
+        } else {
+          btn.className = "guess-btn err";
+        }
+      });
+      const st = document.getElementById("challenge-status");
+      if (missing > 0) {
+        st.textContent = `Ainda faltam ${missing} linha(s) para preencher. Acertos até aqui: ${correctCount}/${lastTruthData.finalResults.length}.`;
+      } else if (correctCount === lastTruthData.finalResults.length) {
+        st.textContent = `Perfeito! ${correctCount}/${lastTruthData.finalResults.length} acertos — Classificação: ${lastTruthData.classification}.`;
+      } else {
+        st.textContent = `Você acertou ${correctCount} de ${lastTruthData.finalResults.length} linhas. Revise as marcadas em vermelho!`;
+      }
+    };
+
+    document.getElementById("btn-reveal-table").onclick = () => {
+      document.getElementById("challenge-mode").checked = false;
+      renderTruthTable();
+    };
+
+    // ========================
+    // 3. FLASHCARDS
+    // ========================
+    const FLASHCARDS = [
+      {
+        tag: "Equivalência Campeã #1",
+        front: "Qual é a CONTRAPOSITIVA equivalente a: p → q ?",
+        answer: "~q → ~p",
+        note: "Inverte a ordem e nega os dois lados. Ex: 'Se chove, molha' ⇔ 'Se não molhou, não choveu'."
+      },
+      {
+        tag: "Equivalência Campeã #2",
+        front: "Como transformar p → q em uma disjunção (OU)?",
+        answer: "~p ∨ q",
+        note: "Nega a primeira parte OU mantém a segunda. Ex: 'Se estuda, passa' ⇔ 'Não estuda ou passa'."
+      },
+      {
+        tag: "Negação Campeã #1",
+        front: "Como negar uma condicional: ~(p → q) ?",
+        answer: "p ∧ ~q",
+        note: "Mantém a primeira E nega a segunda (nunca responda com outro 'se... então'!)."
+      },
+      {
+        tag: "Lei de De Morgan (E)",
+        front: "Qual é a negação da conjunção: ~(p ∧ q) ?",
+        answer: "~p ∨ ~q",
+        note: "Nega os dois termos e troca o 'e' (∧) por 'ou' (∨)."
+      },
+      {
+        tag: "Lei de De Morgan (OU)",
+        front: "Qual é a negação da disjunção: ~(p ∨ q) ?",
+        answer: "~p ∧ ~q",
+        note: "Nega os dois termos e troca o 'ou' (∨) por 'e' (∧)."
+      },
+      {
+        tag: "Regra de Dedução",
+        front: "Modus Tollens: se (p → q) é V e ~q é V, o que concluímos?",
+        answer: "~p é Verdadeiro",
+        note: "Se p garantia q, e q NÃO aconteceu, então p também NÃO aconteceu."
+      },
+      {
+        tag: "Pegadinha Clássica",
+        front: "A recíproca (q → p) e a contrária (~p → ~q) equivalem a p → q?",
+        answer: "NÃO!",
+        note: "Elas NÃO equivalem à original p → q, mas equivalem entre si (q → p ⇔ ~p → ~q)."
+      },
+      {
+        tag: "Negação da Bicondicional",
+        front: "Quando ~(p ↔ q) é verdadeira?",
+        answer: "(p ∧ ~q) ∨ (~p ∧ q)  [mesmo efeito de p ⊻ q]",
+        note: "Como p ↔ q é V quando os valores são iguais, sua negação é V quando os valores são diferentes."
+      }
+    ];
+
+    let fcIdx = 0;
+    function renderCard() {
+      const c = FLASHCARDS[fcIdx];
+      document.getElementById("card-progress").textContent = `Cartão ${fcIdx + 1} de ${FLASHCARDS.length}`;
+      document.getElementById("fc-tag").textContent = c.tag;
+      document.getElementById("fc-front").textContent = c.front;
+      document.getElementById("fc-answer").textContent = c.answer;
+      document.getElementById("fc-note").textContent = c.note;
+      document.getElementById("fc-back").classList.add("hidden");
+      document.getElementById("fc-tap-hint").classList.remove("hidden");
+    }
+
+    document.getElementById("flashcard").onclick = () => {
+      document.getElementById("fc-back").classList.toggle("hidden");
+      document.getElementById("fc-tap-hint").classList.toggle("hidden");
+    };
+    document.getElementById("fc-prev").onclick = () => {
+      fcIdx = (fcIdx - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+      renderCard();
+    };
+    document.getElementById("fc-next").onclick = () => {
+      fcIdx = (fcIdx + 1) % FLASHCARDS.length;
+      renderCard();
+    };
+
+    // ========================
+    // NAVEGAÇÃO DE ABAS E INIT
+    // ========================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        const target = btn.dataset.tab;
+        ["quiz", "truth", "cards"].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== target);
+        });
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === target);
+        });
+      };
+    });
+
+    updateGlobalScore();
+    renderQuestion();
+    renderTruthTable();
+    renderCard();
+  </script>
+</body>
+</html>
